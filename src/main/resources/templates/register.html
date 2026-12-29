@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoCare Hub | Register</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #0b0b0b;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+        }
+
+        .image-section {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 55%;
+            height: 100vh;
+            background:
+                linear-gradient(rgba(70,70,70,0.55),
+                                rgba(30,30,30,0.65)),
+                url('/images/login_bg.jpg');
+            background-size: cover;
+            background-position: center;
+            clip-path: polygon(15% 0, 100% 0, 100% 100%, 0 100%);
+        }
+
+        .register-section {
+            width: 45%;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 35px;
+        }
+
+        .register-container {
+            width: 380px;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .logo span {
+            color: #999;
+        }
+
+        .subtitle {
+            color: #777;
+            font-size: 13px;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            color: #bbb;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 19px;
+            background: #171717;
+            border: 1px solid #333;
+            border-radius: 6px;
+            color: white;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #888;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: white;
+            color: black;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        button:hover {
+            background: #ccc;
+        }
+
+        .error {
+            color: #ff5555;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .success {
+            color: #55cc88;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .login {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 13px;
+            color: #777;
+        }
+
+        .login a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .login a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .image-section {
+                display: none;
+            }
+
+            .register-section {
+                width: 100%;
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="register-section">
+        <div class="register-container">
+
+            <div class="logo">
+                AutoCare<span> Hub.</span>
+            </div>
+
+            <p class="subtitle">Create your customer account</p>
+
+            <p class="error" th:if="${error}" th:text="${error}"></p>
+            <p class="success" th:if="${success}" th:text="${success}"></p>
+
+            <form th:action="@{/register}" method="post">
+
+                <label>Full Name</label>
+                <input type="text" name="name"
+                       placeholder="Enter your full name" required>
+
+                <label>Email Address</label>
+                <input type="email" name="email"
+                       placeholder="Enter your email" required>
+
+                <label>Phone Number</label>
+                <input type="tel" name="phone"
+                       placeholder="Enter your phone number" required>
+
+                <label>Password</label>
+                <input type="password" name="password"
+                       placeholder="Create a password" required>
+
+                <button type="submit">Create Account</button>
+
+            </form>
+
+            <div class="login">
+                Already have an account?
+                <a th:href="@{/login}">Sign in</a>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="image-section"></div>
+
+</body>
+</html>

@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Vehicle | AutoCare Hub</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+
+    <style>
+        .form-card {
+            max-width: 650px;
+            margin-top: 35px;
+            background: #1c1f22;
+            border: 1px solid #303438;
+            border-radius: 12px;
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 9px;
+            color: #bfc3c7;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 13px;
+            background: #111315;
+            color: white;
+            border: 1px solid #383d42;
+            border-radius: 6px;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #f0a500;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .back-btn {
+            color: #aaa;
+            text-decoration: none;
+            padding: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>AutoCare Hub</h2>
+    <a href="/customer/dashboard">Dashboard</a>
+    <a href="/customer/vehicles" class="active">My Vehicles</a>
+    <a href="/customer/appointments">Appointments</a>
+    <a href="/customer/services">Service History</a>
+    <a href="/logout">Logout</a>
+</div>
+
+<div class="main">
+
+    <div class="header">
+        <div>
+            <h1>Add New Vehicle</h1>
+            <p>Register your vehicle to access our services.</p>
+        </div>
+    </div>
+
+    <div class="form-card">
+
+        <form th:action="@{/customer/vehicles/save}" method="post">
+
+            <div class="form-group">
+                <label>Registration Number</label>
+                <input type="text" name="regNo"
+                       placeholder="KL 07 AB 1234" required>
+            </div>
+
+            <div class="form-group">
+                <label>Vehicle Brand</label>
+                <input type="text" name="brand"
+                       placeholder="e.g. Hyundai, Honda, Tata" required>
+            </div>
+
+            <div class="form-group">
+                <label>Model</label>
+                <input type="text" name="model"
+                       placeholder="e.g. i20, City, Nexon" required>
+            </div>
+
+            <div class="form-group">
+                <label>Fuel Type</label>
+                <select name="fuelType" required>
+                    <option value="">Select Fuel Type</option>
+                    <option value="Petrol">Petrol</option>
+                    <option value="Diesel">Diesel</option>
+                    <option value="Electric">Electric</option>
+                    <option value="CNG">CNG</option>
+                    <option value="Hybrid">Hybrid</option>
+                </select>
+            </div>
+
+            <div class="actions">
+                <button type="submit" class="btn">Save Vehicle</button>
+                <a href="/customer/vehicles" class="back-btn">Cancel</a>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

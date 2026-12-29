@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Vehicle Management | AutoCare Hub</title>
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>AutoCare Hub</h2>
+
+    <a th:href="@{/admin/dashboard}">Dashboard</a>
+    <a th:href="@{/admin/users}">Users</a>
+      <a href="/admin/mechanics">Mechanics</a>
+    <a th:href="@{/admin/vehicles}" class="active">Vehicles</a>
+    <a th:href="@{/admin/appointments}">Appointments</a>
+    <a th:href="@{/admin/services}">Services</a>
+    <a th:href="@{/admin/inventory}">Inventory</a>
+    <a th:href="@{/logout}">Logout</a>
+</div>
+
+<div class="main">
+
+    <div class="header">
+        <div>
+            <h1>Vehicle Management</h1>
+            <p>View all customer vehicles.</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Registered Vehicles</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Registration No.</th>
+                    <th>Brand</th>
+                    <th>Model</th>
+                    <th>Fuel Type</th>
+                    <th>Owner</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr th:each="v : ${vehicleList}">
+                    <td th:text="${v.id}"></td>
+                    <td th:text="${v.regNo}"></td>
+                    <td th:text="${v.brand}"></td>
+                    <td th:text="${v.model}"></td>
+                    <td th:text="${v.fuelType}"></td>
+                    <td th:text="${v.owner.name}"></td>
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(vehicleList)}">
+                    <td colspan="6">No vehicles found.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+</body>
+</html>

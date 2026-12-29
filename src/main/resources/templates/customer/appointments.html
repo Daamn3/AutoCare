@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My Appointments | AutoCare Hub</title>
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>AutoCare Hub</h2>
+        <nav>
+            <a th:href="@{/customer/dashboard}">Dashboard</a>
+            <a th:href="@{/customer/vehicles}">My Vehicles</a>
+            <a th:href="@{/customer/appointments}" class="active">Appointments</a>
+            <a th:href="@{/customer/services}">Service History</a>
+            <a th:href="@{/logout}">Logout</a>
+        </nav>
+    </div>
+
+    <div class="main">
+
+        <div class="header">
+            <div>
+                <h1>My Appointments</h1>
+                <p>Track your vehicle service bookings.</p>
+            </div>
+
+            <a th:href="@{/customer/appointments/book}" class="btn">
+                + Book Appointment
+            </a>
+        </div>
+
+        <div class="section">
+
+            <div th:if="${#lists.isEmpty(appointments)}" class="card">
+                <h3>No Appointments Yet</h3>
+                <p>You haven't booked any services.</p>
+            </div>
+
+            <table th:if="${not #lists.isEmpty(appointments)}">
+                <thead>
+                    <tr>
+                        <th>Vehicle</th>
+                        <th>Service</th>
+                        <th>Date</th>
+                        <th>Description</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr th:each="a : ${appointments}">
+                        <td th:text="${a.vehicle.brand + ' ' + a.vehicle.model}"></td>
+                        <td th:text="${a.serviceCategory.name}"></td>
+                        <td th:text="${#temporals.format(a.date, 'dd-MM-yyyy HH:mm')}"></td>
+                        <td th:text="${a.description}"></td>
+                        <td th:text="${a.status}"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+</body>
+</html>

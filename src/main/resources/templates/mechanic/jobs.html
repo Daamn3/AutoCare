@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>My Jobs | AutoCare Hub</title>
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>AutoCare Hub</h2>
+   
+
+    <a th:href="@{/mechanic/dashboard}">Dashboard</a>
+    <a th:href="@{/mechanic/jobs}" class="active">My Jobs</a>
+    <a th:href="@{/mechanic/history}">Job History</a>
+    <a th:href="@{/logout}">Logout</a>
+</div>
+
+<div class="main">
+
+    <div class="header">
+        <div>
+            <h1>My Jobs</h1>
+            <p>View your assigned service appointments.</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Assigned Appointments</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Customer</th>
+                    <th>Vehicle</th>
+                    <th>Service</th>
+                    <th>Date & Time</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr th:each="a : ${appointments}">
+                    <td th:text="${a.id}"></td>
+                    <td th:text="${a.customer.name}"></td>
+                    <td th:text="|${a.vehicle.brand} ${a.vehicle.model}|"></td>
+                    <td th:text="${a.serviceCategory.name}"></td>
+                    <td th:text="${#temporals.format(a.date, 'dd-MM-yyyy HH:mm')}"></td>
+                    <td>
+                        <span class="status" th:text="${a.status}"></span>
+                    </td>
+                    <td>
+				    <form th:if="${a.status == 'ASSIGNED'}"
+				          th:action="@{/mechanic/update-status}" method="post">
+				        <input type="hidden" name="appointmentId" th:value="${a.id}">
+				        <input type="hidden" name="status" value="IN_PROGRESS">
+				        <button type="submit" class="btn">Start Job</button>
+				    </form>
+				
+				    <form th:if="${a.status == 'IN_PROGRESS'}"
+				          th:action="@{/mechanic/update-status}" method="post">
+				        <input type="hidden" name="appointmentId" th:value="${a.id}">
+				        <input type="hidden" name="status" value="COMPLETED">
+				        <button type="submit" class="btn">Complete Job</button>
+				    </form>
+				</td>
+				 </tr>
+
+                <tr th:if="${#lists.isEmpty(appointments)}">
+                    <td colspan="7" style="text-align:center;">
+                        No assigned jobs found.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>
+ml>

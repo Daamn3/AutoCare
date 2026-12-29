@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>User Management | AutoCare Hub</title>
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>AutoCare Hub</h2>
+ 
+    <a th:href="@{/admin/dashboard}">Dashboard</a>
+    <a th:href="@{/admin/users}" class="active">Users</a>
+      <a href="/admin/mechanics">Mechanics</a>
+    <a th:href="@{/admin/vehicles}">Vehicles</a>
+    <a th:href="@{/admin/appointments}">Appointments</a>
+    <a th:href="@{/admin/services}">Services</a>
+    <a th:href="@{/admin/inventory}">Inventory</a>
+    <a th:href="@{/logout}">Logout</a>
+</div>
+
+<div class="main">
+
+    <div class="header">
+        <div>
+            <h1>User Management</h1>
+            <p>View all registered users.</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Registered Users</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Role</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr th:each="u : ${userList}">
+                    <td th:text="${u.id}"></td>
+                    <td th:text="${u.name}"></td>
+                    <td th:text="${u.email}"></td>
+                    <td th:text="${u.phone}"></td>
+                    <td th:text="${u.role}"></td>
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(userList)}">
+                    <td colspan="5">No users found.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+</body>
+</html>

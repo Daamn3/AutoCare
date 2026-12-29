@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | AutoCare Hub</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: #101214;
+    color: #e8e8e8;
+    display: flex;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    background: #171a1d;
+    border-right: 1px solid #292e32;
+    padding: 32px 20px;
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 700;
+    margin-bottom: 55px;
+    color: #f0a500;
+}
+
+.logo span {
+    color: #eee;
+}
+
+.sidebar p {
+    color: #777f86;
+    font-size: 11px;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.sidebar a {
+    display: block;
+    color: #aeb4ba;
+    text-decoration: none;
+    padding: 13px 15px;
+    border-radius: 7px;
+    margin-bottom: 7px;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #292c2e;
+    color: #f0a500;
+    border-left: 3px solid #f0a500;
+}
+
+.logout {
+    margin-top: auto;
+}
+
+/* MAIN CONTENT */
+.main {
+    margin-left: 250px;
+    padding: 45px;
+    width: calc(100% - 250px);
+    min-height: 100vh;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.header h1 {
+    font-size: 28px;
+    font-weight: 600;
+    color: #f5f5f5;
+}
+
+.header p {
+    color: #858d94;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.profile {
+    color: #f0a500;
+    background: #29251b;
+    border: 1px solid #51401b;
+    padding: 9px 17px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+/* DASHBOARD CARDS */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #191d20;
+    border: 1px solid #2b3034;
+    border-radius: 12px;
+    padding: 26px;
+    transition: 0.25s;
+    position: relative;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: #8c681b;
+    background: #1d2124;
+}
+
+.card p {
+    color: #929aa1;
+    font-size: 13px;
+}
+
+.card h2 {
+    font-size: 32px;
+    margin-top: 20px;
+    color: #f0a500;
+    font-weight: 600;
+}
+
+/* QUICK ACCESS */
+.section-title {
+    margin: 45px 0 20px;
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.quick-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 16px;
+}
+
+.quick-links a {
+    text-decoration: none;
+    color: #d8dce0;
+    background: #191d20;
+    border: 1px solid #2b3034;
+    padding: 22px;
+    border-radius: 10px;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.quick-links a:hover {
+    border-color: #f0a500;
+    color: #f0a500;
+    background: #202326;
+    transform: translateY(-3px);
+}
+
+/* RESPONSIVE */
+@media(max-width: 700px) {
+    .sidebar {
+        width: 70px;
+        padding: 20px 8px;
+    }
+
+    .sidebar .logo {
+        font-size: 11px;
+        writing-mode: vertical-rl;
+        margin-bottom: 35px;
+    }
+
+    .sidebar p,
+    .sidebar a span {
+        display: none;
+    }
+
+    .sidebar a {
+        font-size: 11px;
+        text-align: center;
+        padding: 12px 4px;
+    }
+
+    .main {
+        margin-left: 70px;
+        padding: 22px;
+        width: calc(100% - 70px);
+    }
+
+    .header h1 {
+        font-size: 22px;
+    }
+
+    .cards {
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="logo">AutoCare<span> Hub.</span></div>
+
+    <p>Main menu</p>
+
+    <a href="/admin/dashboard" class="active">Dashboard</a>
+    <a href="/admin/users">Users</a>
+    <a href="/admin/mechanics">Mechanics</a>
+    <a href="/admin/vehicles">Vehicles</a>
+    <a href="@{/admin/appointments}">Appointments</a>
+    <a href="/admin/services">Services</a>
+    <a href="/admin/inventory">Inventory</a>
+ 
+
+    <div class="logout">
+        <a href="/login">Logout</a>
+    </div>
+
+</aside>
+
+<main class="main">
+
+    <div class="header">
+        <div>
+            <h1>Dashboard</h1>
+            <p>Welcome back, Administrator.</p>
+        </div>
+
+        <div class="profile">ADMIN</div>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <p>Total Users</p>
+            <h2 th:text="${users}">0</h2>
+        </div>
+
+        <div class="card">
+            <p>Total Vehicles</p>
+            <h2 th:text="${vehicles}">0</h2>
+        </div>
+
+        <div class="card">
+            <p>Appointments</p>
+            <h2 th:text="${appointments}">0</h2>
+        </div>
+
+        <div class="card">
+            <p>Service Records</p>
+            <h2 th:text="${services}">0</h2>
+        </div>
+
+        <div class="card">
+            <p>Spare Parts</p>
+            <h2 th:text="${parts}">0</h2>
+        </div>
+
+    </div>
+
+    <h3 class="section-title">Quick Access</h3>
+
+    <div class="quick-links">
+        <a href="/admin/users">Manage Users →</a>
+        <a href="/admin/vehicles">Manage Vehicles →</a>
+        <a href="/admin/appointments">Manage Appointments →</a>
+        <a href="/admin/services">Manage Services →</a>
+        <a href="/admin/inventory">Manage Inventory →</a>
+    </div>
+
+</main>
+
+</body>
+</html>

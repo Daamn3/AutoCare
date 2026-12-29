@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Book Appointment | AutoCare Hub</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+
+    <style>
+        .form-card {
+            max-width: 650px;
+            margin: 30px auto;
+            padding: 35px;
+            background: #1c1f22;
+            border: 1px solid #303438;
+            border-radius: 12px;
+        }
+
+        .form-card h2 {
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .form-description {
+            color: #999;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 9px;
+            color: #eee;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 13px 15px;
+            background: #111315;
+            color: #fff;
+            border: 1px solid #383d42;
+            border-radius: 7px;
+            font-size: 14px;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #f0a500;
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 14px;
+            background: #f0a500;
+            color: #111315;
+            border: none;
+            border-radius: 7px;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .form-submit:hover {
+            background: #ffc044;
+        }
+
+        @media (max-width: 768px) {
+            .form-card {
+                padding: 22px;
+                margin: 20px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>AutoCare Hub</h2>
+
+        <nav>
+            <a th:href="@{/customer/dashboard}">Dashboard</a>
+            <a th:href="@{/customer/vehicles}">My Vehicles</a>
+            <a th:href="@{/customer/appointments}">Appointments</a>
+            <a th:href="@{/customer/services}">Services</a>
+            <a th:href="@{/logout}">Logout</a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+
+        <div class="header">
+            <div>
+                <h1>Book a Service</h1>
+                <p>Schedule maintenance or repair for your vehicle.</p>
+            </div>
+
+            <a th:href="@{/customer/appointments}" class="btn">
+                Back to Appointments
+            </a>
+        </div>
+
+        <!-- Booking Form -->
+        <div class="form-card">
+
+            <h2>Appointment Details</h2>
+
+            <p class="form-description">
+                Fill in the details below to schedule your service.
+            </p>
+
+            <form th:action="@{/customer/appointments/save}"
+                  th:object="${appointment}"
+                  method="post">
+
+                <div class="form-group">
+                    <label>Select Vehicle</label>
+
+                    <select th:field="*{vehicle.id}" required>
+                        <option value="">Choose your vehicle</option>
+
+                        <option th:each="v : ${vehicles}"
+                                th:value="${v.id}"
+                                th:text="|${v.brand} ${v.model} (${v.regNo})|">
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Service Category</label>
+
+                    <select th:field="*{serviceCategory.id}" required>
+                        <option value="">Choose a service</option>
+
+                        <option th:each="c : ${categories}"
+                                th:value="${c.id}"
+                                th:text="${c.name}">
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Appointment Date &amp; Time</label>
+
+                    <input type="datetime-local"
+                           th:field="*{date}"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Describe Your Issue</label>
+
+                    <textarea th:field="*{description}"
+                              placeholder="Tell us what service or repair your vehicle needs..."
+                              required></textarea>
+                </div>
+
+                <button type="submit" class="form-submit">
+                    Confirm Appointment
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

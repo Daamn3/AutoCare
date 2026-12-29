@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>My Services | AutoCare Hub</title>
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>AutoCare Hub</h2>
+    
+    <a th:href="@{/customer/dashboard}">Dashboard</a>
+    <a th:href="@{/customer/vehicles}">My Vehicles</a>
+    <a th:href="@{/customer/appointments}">Appointments</a>
+    <a th:href="@{/customer/services}" class="active">Service History</a>
+    <a th:href="@{/logout}">Logout</a>
+</div>
+
+<div class="main">
+    <div class="header">
+        <div>
+            <h1>My Services</h1>
+            <p>View your vehicle service history.</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Service History</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Vehicle</th>
+                    <th>Service</th>
+                    <th>Start Time</th>
+                    <th>Completion Time</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr th:each="s : ${services}">
+                    <td th:text="${s.id}"></td>
+                    <td th:text="|${s.appointment.vehicle.brand} ${s.appointment.vehicle.model}|"></td>
+                    <td th:text="${s.appointment.serviceCategory.name}"></td>
+                    <td th:text="${s.start_time}"></td>
+                    <td th:text="${s.cmplt_time}"></td>
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(services)}">
+                    <td colspan="5">No service records found.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AutoCare Hub | Login</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #0b0b0b;
+    color: white;
+    min-height: 100vh;
+    display: flex;
+}
+
+/* Background image section */
+.image-section {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 55%;
+    height: 100vh;
+    background:
+        linear-gradient(rgba(70,70,70,0.55),
+                        rgba(30,30,30,0.65)),
+        url('/images/login_bg.jpg');
+
+    background-size: cover;
+    background-position: center;
+    clip-path: polygon(0 0, 100% 0, 85% 100%, 0 100%);
+}
+
+/* Login section */
+.login-section {
+    margin-left: 55%;
+    width: 45%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+.login-container {
+    width: 360px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.logo span {
+    color: #999;
+}
+
+.subtitle {
+    color: #777;
+    font-size: 13px;
+    margin-bottom: 35px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    color: #bbb;
+    margin-bottom: 8px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 22px;
+    background: #171717;
+    border: 1px solid #333;
+    border-radius: 5px;
+    color: white;
+    outline: none;
+}
+
+input:focus {
+    border-color: #888;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    background: white;
+    color: black;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ccc;
+}
+
+.register {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 13px;
+    color: #777;
+}
+
+.register a {
+    color: white;
+    text-decoration: none;
+}
+
+.register a:hover {
+    text-decoration: underline;
+}
+
+/* Mobile layout */
+@media (max-width: 768px) {
+    .image-section {
+        display: none;
+    }
+
+    .login-section {
+        margin-left: 0;
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="image-section"></div>
+
+<div class="login-section">
+    <div class="login-container">
+
+        <div class="logo">AutoCare<span> Hub.</span></div>
+        <p class="subtitle">Sign in to your account</p>
+	 <p th:if="${error}" th:text="${error}"
+	   style="color: #ff5555; font-size: 13px; margin-bottom: 15px;">
+	</p>
+        <form action="/login" method="post"> 
+
+            <label>Email address</label>
+            <input type="email" name="email"
+                   placeholder="Enter your email" required>
+
+            <label>Password</label>
+            <input type="password" name="password"
+                   placeholder="Enter your password" required>
+
+            <button type="submit">Sign in</button>
+
+        </form>
+
+        <div class="register">
+            Don't have an account?
+            <a th:href="@{/register}">Register</a>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
+
+

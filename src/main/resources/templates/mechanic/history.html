@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Job History | AutoCare Hub</title>
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>AutoCare Hub</h2>
+ 
+
+    <a th:href="@{/mechanic/dashboard}">Dashboard</a>
+    <a th:href="@{/mechanic/jobs}">My Jobs</a>
+    <a th:href="@{/mechanic/history}">Job History</a>
+    <a th:href="@{/logout}">Logout</a>
+</div>
+
+<div class="main">
+
+    <div class="header">
+        <div>
+            <h1>Job History</h1>
+            <p>View your previously completed service jobs.</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Completed Jobs</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Customer</th>
+                    <th>Vehicle</th>
+                    <th>Service</th>
+                    <th>Date &amp; Time</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr th:each="a : ${appointments}">
+                    <td th:text="${a.id}"></td>
+                    <td th:text="${a.customer.name}"></td>
+                    <td th:text="|${a.vehicle.brand} ${a.vehicle.model}|"></td>
+                    <td th:text="${a.serviceCategory.name}"></td>
+                    <td th:text="${#temporals.format(a.date, 'dd-MM-yyyy HH:mm')}"></td>
+                    <td>
+                        <span class="status" th:text="${a.status}"></span>
+                    </td>
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(appointments)}">
+                    <td colspan="6" style="text-align:center;">
+                        No completed jobs yet.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>
