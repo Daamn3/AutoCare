@@ -10,15 +10,19 @@ import com.ty.entity.Vehicle;
 import com.ty.entity.user;
 import com.ty.service.VehicleService;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpSession;
 
 @Controller
+@Tag(name = "Vehicle Controller", description = "Vehicle management APIs")
 public class VehicleController {
 
     @Autowired
     private VehicleService service;
 
     @GetMapping("/customer/vehicles")
+    @Operation(summary = "Get vehicles")
     public String vehicles(HttpSession session, Model model) {
 
         user u = (user) session.getAttribute("user");
@@ -34,6 +38,7 @@ public class VehicleController {
     }
 
     @GetMapping("/customer/vehicles/add")
+    @Operation(summary = "add vehicle")
     public String addVehicle(HttpSession session) {
 
         if (session.getAttribute("user") == null) {
@@ -44,6 +49,7 @@ public class VehicleController {
     }
 
     @PostMapping("/customer/vehicles/save")
+    @Operation(summary = "Save vehicle")
     public String saveVehicle(@ModelAttribute Vehicle vehicle,
                               HttpSession session) {
 
@@ -60,6 +66,7 @@ public class VehicleController {
     }
     
     @PostMapping("/customer/vehicles/delete/{id}")
+    @Operation(summary = "Delete Vehicle")
     public String deleteVehicle(@PathVariable Integer id,
                                 HttpSession session) {
 

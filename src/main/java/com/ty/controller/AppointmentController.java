@@ -10,6 +10,10 @@ import com.ty.entity.ServiceCategory;
 import com.ty.entity.Vehicle;
 import com.ty.entity.user;
 import com.ty.service.AppointmentService;
+
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
 import com.ty.repository.VehicleRepository;
 import com.ty.repository.ServiceCategoryRepository;
 
@@ -17,6 +21,7 @@ import jakarta.servlet.http.HttpSession;
 
 @Controller
 @RequestMapping("/customer/appointments")
+@Tag(name = "Appointment Controller", description = "Appointment management APIs")
 public class AppointmentController {
 
     @Autowired
@@ -29,6 +34,7 @@ public class AppointmentController {
     private ServiceCategoryRepository categoryRepository;
 
     @GetMapping
+    @Operation(summary = "get customer appointments")
     public String appointments(HttpSession session, Model model) {
         user u = (user) session.getAttribute("user");
 
@@ -41,6 +47,7 @@ public class AppointmentController {
     }
 
     @GetMapping("/book")
+    @Operation(summary = "Book appointments")
     public String bookingForm(HttpSession session, Model model) {
         user u = (user) session.getAttribute("user");
 
@@ -58,6 +65,7 @@ public class AppointmentController {
     }
 
     @PostMapping("/save")
+    @Operation(summary = "Save Apppintments")
     public String saveAppointment(@ModelAttribute Appointment appointment,
                                   HttpSession session) {
         user u = (user) session.getAttribute("user");

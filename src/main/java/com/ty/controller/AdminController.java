@@ -57,6 +57,7 @@ public class AdminController {
     private PasswordEncoder passwordEncoder;
 
     @GetMapping("/admin/dashboard")
+    @Operation(summary = "Stat cards")
     public String dashboard(Model model) {
 
         model.addAttribute("users", userRepository.count());

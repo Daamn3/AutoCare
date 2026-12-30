@@ -29,6 +29,9 @@ public class AppointmentService {
 
     @Autowired
     private ServiceCategoryRepository categoryRepository;
+    
+    @Autowired
+    private ServiceRecordService serviceRecordService;
 
     public Appointment save(Appointment appointment) {
 
@@ -97,11 +100,17 @@ public class AppointmentService {
     }
     
     public void updateStatus(int appointmentId, String status) {
+
         Appointment appointment = repository.findById(appointmentId)
                 .orElseThrow();
 
         appointment.setStatus(status);
-        repository.save(appointment);
+
+        Appointment updated = repository.save(appointment);
+
+        if ("COMPLETED".equals(status)) {
+            serviceRecordService.createFromAppointment(updated);
+        }
     }
     
     public List<Appointment> getMechanicHistory(Integer mechanicId) {

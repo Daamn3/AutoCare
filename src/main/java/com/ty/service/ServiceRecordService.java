@@ -1,10 +1,12 @@
 package com.ty.service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.ty.entity.Appointment;
 import com.ty.entity.ServiceRecords;
 import com.ty.repository.AppointmentRepository;
 import com.ty.repository.ServiceRecordRepository;
@@ -49,5 +51,23 @@ public class ServiceRecordService {
     
     public List<ServiceRecords> getCustomerServices(Integer customerId) {
         return repository.findByAppointment_Customer_Id(customerId);
+    }
+    
+    public void createFromAppointment(Appointment appointment) {
+
+        if (repository.existsByAppointment_Id(appointment.getId())) {
+            return;
+        }
+
+        ServiceRecords record = new ServiceRecords();
+
+        record.setStart_time(appointment.getDate());
+        record.setCmplt_time(LocalDateTime.now());
+        record.setNote(appointment.getDescription());
+        record.setStatus("COMPLETED");
+        record.setAppointment(appointment);
+        record.setMechanic(appointment.getMechanic());
+
+        repository.save(record);
     }
 }

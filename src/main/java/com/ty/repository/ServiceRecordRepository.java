@@ -9,5 +9,7 @@ import com.ty.entity.ServiceRecords;
 public interface ServiceRecordRepository extends JpaRepository<ServiceRecords, Integer>{
 	
 	List<ServiceRecords> findByAppointment_Customer_Id(Integer customerId);
+	
+	 boolean existsByAppointment_Id(Integer appointmentId);
 
 }
