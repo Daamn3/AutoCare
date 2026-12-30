@@ -44,6 +44,9 @@ public class MechanicController {
 
         model.addAttribute("completed",
                 service.getMechanicJobCount(id, "COMPLETED"));
+        
+        model.addAttribute("recentJobs",
+                service.getMechanicAppointments(id));
 
         return "mechanic/dashboard";
     }

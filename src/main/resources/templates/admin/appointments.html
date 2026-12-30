@@ -9,6 +9,10 @@
     <link rel="stylesheet" th:href="@{/css/dashboard.css}">
 
     <style>
+       .logout {
+    margin-top: auto;
+}
+
         .section {
             margin-top: 30px;
             overflow-x: auto;
@@ -38,7 +42,10 @@
     <a th:href="@{/admin/appointments}" class="active">Appointments</a>
     <a th:href="@{/admin/services}">Services</a>
     <a th:href="@{/admin/inventory}">Inventory</a>
-    <a th:href="@{/logout}">Logout</a>
+       <div class="logout">
+        <a href="/login">Logout</a>
+    </div>
+
 </div>
 
     <div class="main">

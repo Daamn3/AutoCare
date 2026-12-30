@@ -67,7 +67,7 @@
             </thead>
 
             <tbody>
-                <tr th:each="a : ${appointments}">
+                <tr th:each="a : ${recentJobs}">
                     <td th:text="${a.id}"></td>
                     <td th:text="|${a.vehicle.brand} ${a.vehicle.model}|"></td>
                     <td th:text="${a.serviceCategory.name}"></td>
@@ -75,7 +75,7 @@
                     <td th:text="${a.status}"></td>
                 </tr>
 
-                <tr th:if="${#lists.isEmpty(appointments)}">
+               <tr th:if="${#lists.isEmpty(recentJobs)}">
                     <td colspan="5">No appointments found.</td>
                 </tr>
             </tbody>

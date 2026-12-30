@@ -50,16 +50,16 @@
         <h2>Recent Assigned Jobs</h2>
 
         <table>
-            <tr>
-                <th>Vehicle</th>
-                <th>Service</th>
-                <th>Customer</th>
-                <th>Status</th>
-            </tr>
+         <tr th:each="a : ${recentJobs}">
+    <td th:text="|${a.vehicle.brand} ${a.vehicle.model}|"></td>
+    <td th:text="${a.serviceCategory.name}"></td>
+    <td th:text="${a.customer.name}"></td>
+    <td th:text="${a.status}"></td>
+</tr>
 
-            <tr>
-                <td colspan="4">No assigned jobs found.</td>
-            </tr>
+<tr th:if="${#lists.isEmpty(recentJobs)}">
+    <td colspan="4">No assigned jobs found.</td>
+</tr>
         </table>
     </div>
 
